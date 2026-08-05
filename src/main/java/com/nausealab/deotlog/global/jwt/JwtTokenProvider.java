@@ -9,6 +9,7 @@ import org.springframework.stereotype.Component;
 import javax.crypto.SecretKey;
 import java.nio.charset.StandardCharsets;
 import java.util.Date;
+import java.time.LocalDateTime;
 
 @Component
 public class JwtTokenProvider {
@@ -47,6 +48,13 @@ public class JwtTokenProvider {
                 .compact();
     }
 
+    public LocalDateTime getAccessTokenExpiredAt() {
+
+        return LocalDateTime.now()
+                .plusNanos(jwtProperties.getAccessTokenExpiration() * 1_000_000);
+
+    }
+
     /**
      * Refresh Token 생성
      */
@@ -64,6 +72,13 @@ public class JwtTokenProvider {
                 .expiration(expiredAt)
                 .signWith(secretKey)
                 .compact();
+    }
+
+    public LocalDateTime getRefreshTokenExpiredAt() {
+
+        return LocalDateTime.now()
+                .plusNanos(jwtProperties.getRefreshTokenExpiration() * 1_000_000);
+
     }
 
     /**
@@ -98,6 +113,7 @@ public class JwtTokenProvider {
             return false;
         }
     }
+
 
     
 

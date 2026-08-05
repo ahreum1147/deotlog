@@ -45,11 +45,14 @@ public class User {
     @Column(name = "updated_at", nullable = false)
     private LocalDateTime updatedAt;
 
-    @Column(name = "refresh_token", length = 500)
+    @Column(name = "refresh_token", length = 500, unique = true)
     private String refreshToken;
 
     @Column(name = "refresh_token_expired_at")
     private LocalDateTime refreshTokenExpiredAt;
+
+    @OneToOne(mappedBy = "user", fetch = FetchType.LAZY)
+    private UserSetting userSetting;
 
     @Builder
     public User(
@@ -69,7 +72,32 @@ public class User {
         this.refreshToken = refreshToken;
         this.refreshTokenExpiredAt = refreshTokenExpiredAt;
     }
+    /**
+     * Refresh Token 저장
+     */
+    public void updateRefreshToken(
+            String refreshToken,
+            LocalDateTime refreshTokenExpiredAt
+    ) {
+        this.refreshToken = refreshToken;
+        this.refreshTokenExpiredAt = refreshTokenExpiredAt;
+    }
 
-    @OneToOne(mappedBy = "user", fetch = FetchType.LAZY)
-    private UserSetting userSetting;
+    /**
+     * 로그아웃 시 Refresh Token 삭제
+     */
+    public void clearRefreshToken() {
+        this.refreshToken = null;
+        this.refreshTokenExpiredAt = null;
+    }
+
+    public void updateProfile(
+            String nickname,
+            Integer age,
+            LocalDate dueDate
+    ) {
+        this.nickname = nickname;
+        this.age = age;
+        this.dueDate = dueDate;
+    }
 }
