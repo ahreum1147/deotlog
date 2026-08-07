@@ -57,12 +57,12 @@ public class RecordServiceImpl implements RecordService {
         TimeCategory timeCategory = timeCategoryRepository
                 .findById(request.getTimeCategoryId())
                 .orElseThrow(() ->
-                        new CustomException(ErrorCode.INVALID_REQUEST));
+                        new CustomException(ErrorCode.TIME_CATEGORY_NOT_FOUND));
 
         NauseaIntensity intensity = nauseaIntensityRepository
                 .findById(request.getIntensityId())
                 .orElseThrow(() ->
-                        new CustomException(ErrorCode.INVALID_REQUEST));
+                        new CustomException(ErrorCode.INTENSITY_NOT_FOUND));
 
         Record record = Record.builder()
                 .user(user)
@@ -81,7 +81,7 @@ public class RecordServiceImpl implements RecordService {
 
             Symptom symptom = symptomRepository.findById(symptomId)
                     .orElseThrow(() ->
-                            new CustomException(ErrorCode.INVALID_REQUEST));
+                            new CustomException(ErrorCode.SYMPTOM_NOT_FOUND));
 
             RecordSymptom recordSymptom = RecordSymptom.builder()
                     .record(record)
@@ -220,12 +220,12 @@ public class RecordServiceImpl implements RecordService {
         TimeCategory timeCategory =
                 timeCategoryRepository.findById(request.getTimeCategoryId())
                         .orElseThrow(() ->
-                                new CustomException(ErrorCode.INVALID_REQUEST));
+                                new CustomException(ErrorCode.TIME_CATEGORY_NOT_FOUND));
 
         NauseaIntensity intensity =
                 nauseaIntensityRepository.findById(request.getIntensityId())
                         .orElseThrow(() ->
-                                new CustomException(ErrorCode.INVALID_REQUEST));
+                                new CustomException(ErrorCode.INTENSITY_NOT_FOUND));
 
         record.update(
                 timeCategory,
@@ -243,7 +243,7 @@ public class RecordServiceImpl implements RecordService {
 
             Symptom symptom = symptomRepository.findById(symptomId)
                     .orElseThrow(() ->
-                            new CustomException(ErrorCode.INVALID_REQUEST));
+                            new CustomException(ErrorCode.SYMPTOM_NOT_FOUND));
 
             RecordSymptom recordSymptom = RecordSymptom.builder()
                     .record(record)
