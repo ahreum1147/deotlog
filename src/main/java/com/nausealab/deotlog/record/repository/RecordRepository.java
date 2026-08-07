@@ -6,6 +6,7 @@ import org.springframework.data.jpa.repository.JpaRepository;
 
 import java.time.LocalDateTime;
 import java.util.List;
+import java.util.Optional;
 
 public interface RecordRepository extends JpaRepository<Record, Long> {
 
@@ -15,6 +16,11 @@ public interface RecordRepository extends JpaRepository<Record, Long> {
             User user,
             LocalDateTime start,
             LocalDateTime end
+    );
+
+    Optional<Record> findByRecordIdAndUser(
+            Long recordId,
+            User user
     );
 
 }

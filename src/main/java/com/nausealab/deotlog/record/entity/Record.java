@@ -98,4 +98,34 @@ public class Record {
         this.summary = summary;
         this.status = status != null ? status : RecordStatus.DRAFT;
     }
+
+    public void addRecordSymptom(RecordSymptom recordSymptom) {
+        recordSymptoms.add(recordSymptom);
+    }
+
+    public void clearRecordSymptoms() {
+        this.recordSymptoms.clear();
+    }
+
+    public void update(
+            TimeCategory timeCategory,
+            NauseaIntensity intensity,
+            LocalDateTime recordDateTime,
+            String food,
+            String emotion,
+            String summary,
+            String memo
+    ) {
+        this.timeCategory = timeCategory;
+        this.intensity = intensity;
+        this.recordDateTime = recordDateTime;
+        this.food = food;
+        this.emotion = emotion;
+        this.summary = summary;
+        this.memo = memo;
+    }
+
+    public void complete() {
+        this.status = RecordStatus.COMPLETED;
+    }
 }
