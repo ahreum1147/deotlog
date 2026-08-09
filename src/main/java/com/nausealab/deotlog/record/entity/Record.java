@@ -51,9 +51,6 @@ public class Record {
     @Lob
     private String emotion;
 
-    @Lob
-    private String summary;
-
     @Enumerated(EnumType.STRING)
     @Column(nullable = false)
     private RecordStatus status;
@@ -85,7 +82,6 @@ public class Record {
             String memo,
             String food,
             String emotion,
-            String summary,
             RecordStatus status
     ) {
         this.user = user;
@@ -95,7 +91,6 @@ public class Record {
         this.memo = memo;
         this.food = food;
         this.emotion = emotion;
-        this.summary = summary;
         this.status = status != null ? status : RecordStatus.DRAFT;
     }
 
@@ -113,7 +108,6 @@ public class Record {
             LocalDateTime recordDateTime,
             String food,
             String emotion,
-            String summary,
             String memo
     ) {
         this.timeCategory = timeCategory;
@@ -121,7 +115,6 @@ public class Record {
         this.recordDateTime = recordDateTime;
         this.food = food;
         this.emotion = emotion;
-        this.summary = summary;
         this.memo = memo;
     }
 

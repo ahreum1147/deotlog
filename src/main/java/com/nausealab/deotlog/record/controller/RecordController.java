@@ -134,23 +134,4 @@ public class RecordController {
         );
     }
 
-    /**
-     * 기록 최종 저장
-     */
-    @PatchMapping("/{recordId}/complete")
-    public ApiResponse<Void> completeRecord(
-            @AuthenticationPrincipal CustomUserDetails userDetails,
-            @PathVariable Long recordId,
-            @Valid @RequestBody RecordUpdateRequest request
-    ) {
-
-        recordService.completeRecord(
-                userDetails.getUserId(),
-                recordId,
-                request
-        );
-
-        return ApiResponse.success("기록이 저장되었습니다.");
-    }
-
 }

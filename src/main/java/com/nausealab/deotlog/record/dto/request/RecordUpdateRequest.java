@@ -20,8 +20,6 @@ public class RecordUpdateRequest {
 
     private String emotion;
 
-    private String summary;
-
     private String memo;
 
 }

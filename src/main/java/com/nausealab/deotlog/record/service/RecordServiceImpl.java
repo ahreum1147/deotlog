@@ -158,7 +158,6 @@ public class RecordServiceImpl implements RecordService {
 
                 .food(record.getFood())
                 .emotion(record.getEmotion())
-                .summary(record.getSummary())
                 .memo(record.getMemo())
 
                 .status(record.getStatus())
@@ -217,6 +216,13 @@ public class RecordServiceImpl implements RecordService {
                 .orElseThrow(() ->
                         new CustomException(ErrorCode.RECORD_NOT_FOUND));
 
+        // 이미 최종 저장된 기록은 수정할 수 없음
+        if (record.getStatus() == RecordStatus.COMPLETED) {
+            throw new CustomException(
+                    ErrorCode.RECORD_ALREADY_COMPLETED
+            );
+        }
+
         TimeCategory timeCategory =
                 timeCategoryRepository.findById(request.getTimeCategoryId())
                         .orElseThrow(() ->
@@ -233,7 +239,6 @@ public class RecordServiceImpl implements RecordService {
                 request.getRecordDateTime(),
                 request.getFood(),
                 request.getEmotion(),
-                request.getSummary(),
                 request.getMemo()
         );
 
@@ -273,12 +278,14 @@ public class RecordServiceImpl implements RecordService {
                 .orElseThrow(() ->
                         new CustomException(ErrorCode.RECORD_NOT_FOUND));
 
+        // 이미 최종 저장된 기록은 삭제할 수 없음
+        if (record.getStatus() == RecordStatus.COMPLETED) {
+            throw new CustomException(
+                    ErrorCode.RECORD_ALREADY_COMPLETED
+            );
+        }
+
         recordRepository.delete(record);
-    }
-
-    @Override
-    public void completeRecord(Long userId, Long recordId, RecordUpdateRequest request) {
-
     }
 
 

@@ -41,9 +41,17 @@ public enum ErrorCode {
     ),
 
     RECORD_ALREADY_COMPLETED(
-            HttpStatus.BAD_REQUEST,
+            HttpStatus.CONFLICT,
             "RECORD_002",
-            "이미 최종 저장된 기록입니다."
+            "이미 최종 완료된 기록입니다."
+    ),
+
+    // ==================== AI ====================
+
+    AI_ANALYSIS_NOT_FOUND(
+            HttpStatus.NOT_FOUND,
+            "AI_001",
+            "AI 분석 결과를 찾을 수 없습니다."
     ),
 
     // ==================== Category ====================

@@ -52,14 +52,4 @@ public interface RecordService {
             Long recordId
     );
 
-    /**
-     * 기록 최종 저장
-     * (AI 분석 후 저장)
-     */
-    void completeRecord(
-            Long userId,
-            Long recordId,
-            RecordUpdateRequest request
-    );
-
 }

@@ -26,19 +26,19 @@ public class AiAnalysis {
     private Record record;
 
     @Lob
-    @Column(name = "ai_summary")
+    @Column(name = "ai_summary", columnDefinition = "TEXT")
     private String aiSummary;
 
     @Lob
-    @Column(name = "trigger_factor")
+    @Column(name = "trigger_factor", columnDefinition = "TEXT")
     private String triggerFactor;
 
     @Lob
-    @Column(name = "food_analysis")
+    @Column(name = "food_analysis", columnDefinition = "TEXT")
     private String foodAnalysis;
 
     @Lob
-    @Column(name = "emotion_analysis")
+    @Column(name = "emotion_analysis", columnDefinition = "TEXT")
     private String emotionAnalysis;
 
     @CreationTimestamp
@@ -68,5 +68,17 @@ public class AiAnalysis {
         this.emotionAnalysis = emotionAnalysis;
         this.modelName = modelName;
         this.promptVersion = promptVersion;
+    }
+
+    public void update(
+            String aiSummary,
+            String triggerFactor,
+            String foodAnalysis,
+            String emotionAnalysis
+    ) {
+        this.aiSummary = aiSummary;
+        this.triggerFactor = triggerFactor;
+        this.foodAnalysis = foodAnalysis;
+        this.emotionAnalysis = emotionAnalysis;
     }
 }
