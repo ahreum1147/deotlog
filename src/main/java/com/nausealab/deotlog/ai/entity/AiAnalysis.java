@@ -34,6 +34,10 @@ public class AiAnalysis {
     private String triggerFactor;
 
     @Lob
+    @Column(name = "relief_factor", columnDefinition = "TEXT")
+    private String reliefFactor;
+
+    @Lob
     @Column(name = "food_analysis", columnDefinition = "TEXT")
     private String foodAnalysis;
 
@@ -56,6 +60,7 @@ public class AiAnalysis {
             Record record,
             String aiSummary,
             String triggerFactor,
+            String reliefFactor,
             String foodAnalysis,
             String emotionAnalysis,
             String modelName,
@@ -64,6 +69,7 @@ public class AiAnalysis {
         this.record = record;
         this.aiSummary = aiSummary;
         this.triggerFactor = triggerFactor;
+        this.reliefFactor = reliefFactor;
         this.foodAnalysis = foodAnalysis;
         this.emotionAnalysis = emotionAnalysis;
         this.modelName = modelName;
@@ -73,11 +79,13 @@ public class AiAnalysis {
     public void update(
             String aiSummary,
             String triggerFactor,
+            String reliefFactor,
             String foodAnalysis,
             String emotionAnalysis
     ) {
         this.aiSummary = aiSummary;
         this.triggerFactor = triggerFactor;
+        this.reliefFactor = reliefFactor;
         this.foodAnalysis = foodAnalysis;
         this.emotionAnalysis = emotionAnalysis;
     }

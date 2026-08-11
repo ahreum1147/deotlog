@@ -54,6 +54,14 @@ public enum ErrorCode {
             "AI 분석 결과를 찾을 수 없습니다."
     ),
 
+    // ==================== Report ====================
+
+    INVALID_DATE_RANGE(
+            HttpStatus.BAD_REQUEST,
+            "REPORT_001",
+            "분석 기간이 올바르지 않습니다."
+    ),
+
     // ==================== Category ====================
 
     TIME_CATEGORY_NOT_FOUND(

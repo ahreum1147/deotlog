@@ -11,6 +11,8 @@ public class OpenAiAnalysisResponse {
 
     private String triggerFactor;
 
+    private String reliefFactor;
+
     private String foodAnalysis;
 
     private String emotionAnalysis;

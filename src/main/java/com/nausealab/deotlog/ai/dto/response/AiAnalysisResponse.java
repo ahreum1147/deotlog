@@ -15,6 +15,8 @@ public class AiAnalysisResponse {
 
     private String triggerFactor;
 
+    private String reliefFactor;
+
     private String foodAnalysis;
 
     private String emotionAnalysis;

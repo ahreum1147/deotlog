@@ -75,6 +75,7 @@ public class AiServiceImpl implements AiService {
                 .record(record)
                 .aiSummary(aiResponse.getAiSummary())
                 .triggerFactor(aiResponse.getTriggerFactor())
+                .reliefFactor(aiResponse.getReliefFactor())
                 .foodAnalysis(aiResponse.getFoodAnalysis())
                 .emotionAnalysis(aiResponse.getEmotionAnalysis())
                 .modelName("gpt-5-mini")
@@ -102,34 +103,46 @@ public class AiServiceImpl implements AiService {
         StringBuilder prompt = new StringBuilder();
 
         prompt.append("""
-                당신은 임신 중 입덧 기록을 분석하는 AI입니다.
+            당신은 임신 중 입덧 기록을 분석하는 AI입니다.
 
-                아래 기록을 바탕으로 사용자의 입덧 상태와
-                기록 사이의 관계를 분석해주세요.
+            아래 기록을 바탕으로 사용자의 입덧 상태와
+            기록 사이의 관계를 분석해주세요.
 
-                단, 의료적 진단이나 치료를 하지 마세요.
-                기록에서 관찰되는 경향과 가능성만 설명해주세요.
-                기록에 없는 사실은 추측하여 단정하지 마세요.
+            단, 의료적 진단이나 치료를 하지 마세요.
+            기록에서 관찰되는 경향과 가능성만 설명해주세요.
+            기록에 없는 사실은 추측하여 단정하지 마세요.
 
-                분석 결과는 다음 네 가지 항목으로 작성해주세요.
+            분석 결과는 다음 다섯 가지 항목으로 작성해주세요.
 
-                1. aiSummary
-                - 해당 기록의 전체적인 요약
+            1. aiSummary
+            - 해당 기록의 전체적인 요약
 
-                2. triggerFactor
-                - 기록에서 관찰되는 입덧 유발 또는 악화 요인
-                - 명확한 근거가 없으면 가능성으로 표현
+            2. triggerFactor
+            - 입덧을 유발하거나 악화시킨 것으로 관찰되는 가장 구체적인 요인 하나를 작성
+            - 음식, 냄새, 공복, 수면 부족, 피로, 특정 행동 등 기록에 명확하게 나타난 요인을 우선 선택
+            - 설명이나 판단을 덧붙이지 말고 요인명만 작성
+            - 예: "김치찌개 냄새", "공복", "수면 부족", "피로"
+            - 동일한 요인은 가능한 한 동일한 표현으로 작성
+            - 기록에 명확한 유발 요인이 없으면 "기록 없음"
 
-                3. foodAnalysis
-                - 음식과 입덧 증상의 관계
-                - 기록에 음식 정보가 없으면 그렇게 표시
+            3. foodAnalysis
+            - 음식과 입덧 증상의 관계
+            - 기록에 음식 정보가 없으면 "기록 없음"으로 표시
 
-                4. emotionAnalysis
-                - 감정과 입덧 증상의 관계
-                - 기록에 감정 정보가 없으면 그렇게 표시
+            4. emotionAnalysis
+            - 감정과 입덧 증상의 관계
+            - 기록에 감정 정보가 없으면 "기록 없음"으로 표시
 
-                [입덧 기록]
-                """);
+            5. reliefFactor
+            - 증상이 완화되거나 나아지는 데 도움이 된 것으로 기록된 행동이나 요인 하나를 작성
+            - 설명이나 판단을 덧붙이지 말고 행동이나 요인명만 작성
+            - 예: "창문을 열고 휴식", "식사", "물 섭취"
+            - 단순히 행동을 했다는 사실만 있고 증상이 실제로 완화되었다는 근거가 없다면 "기록 없음"
+            - 동일한 요인은 가능한 한 동일한 표현으로 작성
+            - 기록에 명확한 완화 요인이 없으면 "기록 없음"
+
+            [입덧 기록]
+            """);
 
         prompt.append("\n시간대: ")
                 .append(timeCategory.getName());
@@ -212,6 +225,9 @@ public class AiServiceImpl implements AiService {
                 )
                 .triggerFactor(
                         aiAnalysis.getTriggerFactor()
+                )
+                .reliefFactor(
+                        aiAnalysis.getReliefFactor()
                 )
                 .foodAnalysis(
                         aiAnalysis.getFoodAnalysis()
@@ -321,6 +337,7 @@ public class AiServiceImpl implements AiService {
         aiAnalysis.update(
                 request.getAiSummary(),
                 request.getTriggerFactor(),
+                request.getReliefFactor(),
                 request.getFoodAnalysis(),
                 request.getEmotionAnalysis()
         );

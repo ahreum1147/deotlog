@@ -32,6 +32,8 @@ public class CompleteRecordRequest {
     @NotBlank
     private String triggerFactor;
     @NotBlank
+    private String reliefFactor;
+    @NotBlank
     private String foodAnalysis;
     @NotBlank
     private String emotionAnalysis;
