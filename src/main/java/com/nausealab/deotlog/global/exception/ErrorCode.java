@@ -54,6 +54,24 @@ public enum ErrorCode {
             "AI 분석 결과를 찾을 수 없습니다."
     ),
 
+    OPENAI_RESPONSE_NOT_FOUND(
+            HttpStatus.INTERNAL_SERVER_ERROR,
+            "AI_002",
+            "OpenAI 응답을 찾을 수 없습니다."
+    ),
+
+    OPENAI_RESPONSE_PARSE_FAILED(
+            HttpStatus.INTERNAL_SERVER_ERROR,
+            "AI_003",
+            "OpenAI 응답을 처리하지 못했습니다."
+    ),
+
+    OPENAI_REQUEST_FAILED(
+            HttpStatus.INTERNAL_SERVER_ERROR,
+            "AI_004",
+            "OpenAI 호출에 실패했습니다."
+    ),
+
     // ==================== Report ====================
 
     INVALID_DATE_RANGE(
@@ -86,6 +104,20 @@ public enum ErrorCode {
             HttpStatus.NOT_FOUND,
             "CATEGORY_004",
             "임신 주차 정보를 찾을 수 없습니다."
+    ),
+
+    // ==================== Voice ====================
+
+    VOICE_FILE_READ_FAILED(
+            HttpStatus.INTERNAL_SERVER_ERROR,
+            "VOICE_001",
+            "음성 파일을 읽는 중 오류가 발생했습니다."
+    ),
+
+    VOICE_TRANSCRIPTION_FAILED(
+            HttpStatus.INTERNAL_SERVER_ERROR,
+            "VOICE_002",
+            "음성 인식에 실패했습니다."
     ),
 
     // ==================== Common ====================

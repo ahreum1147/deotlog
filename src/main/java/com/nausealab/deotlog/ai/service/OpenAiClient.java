@@ -3,11 +3,14 @@ package com.nausealab.deotlog.ai.service;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.nausealab.deotlog.ai.dto.response.OpenAiAnalysisResponse;
+import com.nausealab.deotlog.ai.dto.response.VoiceStructuredResponse;
 import com.nausealab.deotlog.report.dto.response.ReportAiResponse;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.MediaType;
 import org.springframework.stereotype.Component;
 import org.springframework.web.client.RestClient;
+import com.nausealab.deotlog.global.exception.CustomException;
+import com.nausealab.deotlog.global.exception.ErrorCode;
 
 import java.util.Map;
 
@@ -101,11 +104,22 @@ public class OpenAiClient {
                 )
         );
 
-        String responseBody = restClient.post()
-                .uri("/responses")
-                .body(requestBody)
-                .retrieve()
-                .body(String.class);
+        String responseBody;
+
+        try {
+
+            responseBody = restClient.post()
+                    .uri("/responses")
+                    .body(requestBody)
+                    .retrieve()
+                    .body(String.class);
+
+        } catch (Exception e) {
+
+            throw new CustomException(
+                    ErrorCode.OPENAI_REQUEST_FAILED
+            );
+        }
 
         return parseResponse(responseBody);
     }
@@ -125,8 +139,8 @@ public class OpenAiClient {
             JsonNode output = root.get("output");
 
             if (output == null || !output.isArray()) {
-                throw new IllegalStateException(
-                        "OpenAI 응답에 output이 없습니다."
+                throw new CustomException(
+                        ErrorCode.OPENAI_RESPONSE_NOT_FOUND
                 );
             }
 
@@ -162,15 +176,16 @@ public class OpenAiClient {
                 }
             }
 
-            throw new IllegalStateException(
-                    "OpenAI 응답에서 분석 결과를 찾을 수 없습니다."
+            throw new CustomException(
+                    ErrorCode.OPENAI_RESPONSE_NOT_FOUND
             );
 
-        } catch (Exception e) {
-
-            throw new IllegalStateException(
-                    "OpenAI 응답을 분석 결과로 변환하지 못했습니다.",
-                    e
+        } catch (CustomException e) {
+            throw e;
+        }
+        catch (Exception e) {
+            throw new CustomException(
+                    ErrorCode.OPENAI_RESPONSE_PARSE_FAILED
             );
         }
     }
@@ -220,11 +235,22 @@ public class OpenAiClient {
                 )
         );
 
-        String responseBody = restClient.post()
-                .uri("/responses")
-                .body(requestBody)
-                .retrieve()
-                .body(String.class);
+        String responseBody;
+
+        try {
+
+            responseBody = restClient.post()
+                    .uri("/responses")
+                    .body(requestBody)
+                    .retrieve()
+                    .body(String.class);
+
+        } catch (Exception e) {
+
+            throw new CustomException(
+                    ErrorCode.OPENAI_REQUEST_FAILED
+            );
+        }
 
         return parseReportResponse(responseBody);
     }
@@ -245,8 +271,8 @@ public class OpenAiClient {
             JsonNode output = root.get("output");
 
             if (output == null || !output.isArray()) {
-                throw new IllegalStateException(
-                        "OpenAI 응답에 output이 없습니다."
+                throw new CustomException(
+                        ErrorCode.OPENAI_RESPONSE_NOT_FOUND
                 );
             }
 
@@ -283,15 +309,204 @@ public class OpenAiClient {
                 }
             }
 
-            throw new IllegalStateException(
-                    "OpenAI 응답에서 리포트 분석 결과를 찾을 수 없습니다."
+            throw new CustomException(
+                    ErrorCode.OPENAI_RESPONSE_NOT_FOUND
             );
+
+        } catch (CustomException e) {
+            throw e;
+        }
+        catch (Exception e) {
+            throw new CustomException(
+                    ErrorCode.OPENAI_RESPONSE_PARSE_FAILED
+            );
+        }
+    }
+
+    /**
+     * 음성(STT 결과)를 입덧 기록 JSON으로 변환
+     */
+    public VoiceStructuredResponse analyzeVoice(String text) {
+
+        Map<String, Object> responseFormat = Map.of(
+                "type", "json_schema",
+                "name", "voice_record",
+                "description", "입덧 음성 기록을 구조화한 결과",
+                "strict", true,
+                "schema", Map.of(
+                        "type", "object",
+                        "properties", Map.of(
+
+                                "timeCategory", Map.of(
+                                        "type", "string",
+                                        "description", "시간대 (아침, 점심, 저녁, 새벽)"
+                                ),
+
+                                "intensity", Map.of(
+                                        "type", "integer",
+                                        "description", "입덧 강도(1~5)"
+                                ),
+
+                                "symptoms", Map.of(
+                                        "type", "array",
+                                        "items", Map.of(
+                                                "type", "string"
+                                        ),
+                                        "description", "입덧 증상 목록"
+                                ),
+
+                                "food", Map.of(
+                                        "type", "string",
+                                        "description", "먹은 음식"
+                                ),
+
+                                "emotion", Map.of(
+                                        "type", "string",
+                                        "description", "감정"
+                                ),
+
+                                "memo", Map.of(
+                                        "type", "string",
+                                        "description", "사용자가 말한 내용을 자연스럽게 정리한 메모"
+                                )
+
+                        ),
+
+                        "required", new String[]{
+                                "timeCategory",
+                                "intensity",
+                                "symptoms",
+                                "food",
+                                "emotion",
+                                "memo"
+                        },
+
+                        "additionalProperties", false
+                )
+        );
+
+        String prompt = """
+            당신은 임신 중 입덧 기록을 정리하는 AI입니다.
+
+            아래 STT 결과를 분석하여
+            입덧 기록 화면에 자동 입력할 JSON만 생성하세요.
+
+            규칙
+
+            - timeCategory는
+              아침 / 점심 / 저녁 / 새벽 중 하나만 선택
+
+            - intensity는
+              1~5 숫자로 반환
+
+            - symptoms는
+              아래 항목만 선택
+              메스꺼움
+              구토
+              어지러움
+              속쓰림
+              두통
+
+            - food는
+              먹은 음식만 작성
+              없으면 "기록 없음"
+
+            - emotion은
+              감정만 작성
+              없으면 "기록 없음"
+
+            - memo는
+              사용자가 말한 내용을
+              자연스러운 한 문장으로 정리
+
+            STT 결과
+
+            """ + text;
+
+        Map<String, Object> requestBody = Map.of(
+                "model", "gpt-5-mini",
+                "input", prompt,
+                "text", Map.of(
+                        "format", responseFormat
+                )
+        );
+
+        String responseBody;
+
+        try {
+
+            responseBody = restClient.post()
+                    .uri("/responses")
+                    .body(requestBody)
+                    .retrieve()
+                    .body(String.class);
 
         } catch (Exception e) {
 
-            throw new IllegalStateException(
-                    "OpenAI 리포트 분석 결과를 변환하지 못했습니다.",
-                    e
+            throw new CustomException(
+                    ErrorCode.OPENAI_REQUEST_FAILED
+            );
+        }
+
+        return parseVoiceResponse(responseBody);
+    }
+
+    private VoiceStructuredResponse parseVoiceResponse(String responseBody) {
+
+        try {
+
+            JsonNode root = objectMapper.readTree(responseBody);
+
+            JsonNode output = root.get("output");
+
+            if (output == null || !output.isArray()) {
+                throw new CustomException(
+                        ErrorCode.OPENAI_RESPONSE_NOT_FOUND
+                );
+            }
+
+            for (JsonNode outputItem : output) {
+
+                if (!"message".equals(
+                        outputItem.path("type").asText()
+                )) {
+                    continue;
+                }
+
+                JsonNode content = outputItem.get("content");
+
+                if (content == null || !content.isArray()) {
+                    continue;
+                }
+
+                for (JsonNode contentItem : content) {
+
+                    if (!"output_text".equals(
+                            contentItem.path("type").asText()
+                    )) {
+                        continue;
+                    }
+
+                    String jsonText =
+                            contentItem.path("text").asText();
+
+                    return objectMapper.readValue(
+                            jsonText,
+                            VoiceStructuredResponse.class
+                    );
+                }
+            }
+
+            throw new CustomException(
+                    ErrorCode.OPENAI_RESPONSE_NOT_FOUND
+            );
+
+        } catch (CustomException e) {
+            throw e;
+        }
+        catch (Exception e) {
+            throw new CustomException(
+                    ErrorCode.OPENAI_RESPONSE_PARSE_FAILED
             );
         }
     }
