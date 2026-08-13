@@ -32,6 +32,10 @@ public class AuthServiceImpl implements AuthService {
     @Transactional
     public void signup(SignupRequest request) {
 
+        if (!request.getPassword().equals(request.getConfirmPassword())) {
+            throw new CustomException(ErrorCode.PASSWORD_MISMATCH);
+        }
+
         if (userRepository.existsByEmail(request.getEmail())) {
             throw new CustomException(ErrorCode.DUPLICATE_EMAIL);
         }
@@ -39,9 +43,6 @@ public class AuthServiceImpl implements AuthService {
         User user = User.builder()
                 .email(request.getEmail())
                 .password(passwordEncoder.encode(request.getPassword()))
-                .nickname(request.getNickname())
-                .age(request.getAge())
-                .dueDate(request.getDueDate())
                 .build();
 
         userRepository.save(user);

@@ -28,13 +28,16 @@ public class User {
     @Column(nullable = false, length = 255)
     private String password;
 
-    @Column(nullable = false, length = 30)
+    @Column(nullable = true, length = 30)
     private String nickname;
 
-    @Column(nullable = false)
-    private Integer age;
+    @Column(name = "profile_image")
+    private String profileImage;
 
-    @Column(name = "due_date", nullable = false)
+    @Column(name = "pregnancy_week")
+    private Integer pregnancyWeek;
+
+    @Column(name = "due_date", nullable = true)
     private LocalDate dueDate;
 
     @CreationTimestamp
@@ -57,20 +60,10 @@ public class User {
     @Builder
     public User(
             String email,
-            String password,
-            String nickname,
-            Integer age,
-            LocalDate dueDate,
-            String refreshToken,
-            LocalDateTime refreshTokenExpiredAt
+            String password
     ) {
         this.email = email;
         this.password = password;
-        this.nickname = nickname;
-        this.age = age;
-        this.dueDate = dueDate;
-        this.refreshToken = refreshToken;
-        this.refreshTokenExpiredAt = refreshTokenExpiredAt;
     }
     /**
      * Refresh Token 저장
@@ -93,11 +86,13 @@ public class User {
 
     public void updateProfile(
             String nickname,
-            Integer age,
-            LocalDate dueDate
+            Integer pregnancyWeek,
+            LocalDate dueDate,
+            String profileImage
     ) {
         this.nickname = nickname;
-        this.age = age;
+        this.pregnancyWeek = pregnancyWeek;
         this.dueDate = dueDate;
+        this.profileImage = profileImage;
     }
 }

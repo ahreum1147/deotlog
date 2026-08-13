@@ -26,10 +26,48 @@ public enum ErrorCode {
             "Refresh Token이 유효하지 않습니다."
     ),
 
+    PASSWORD_MISMATCH(
+            HttpStatus.BAD_REQUEST,
+            "AUTH_004",
+            "비밀번호가 일치하지 않습니다."
+    ),
+
     UNAUTHORIZED(
             HttpStatus.UNAUTHORIZED,
-            "AUTH_004",
+            "AUTH_005",
             "인증이 필요합니다."
+    ),
+
+    // ==================== User ====================
+
+    PROFILE_IMAGE_SAVE_FAILED(
+            HttpStatus.INTERNAL_SERVER_ERROR,
+            "USER_001",
+            "프로필 이미지 저장에 실패했습니다."
+    ),
+
+    INVALID_IMAGE_TYPE(
+            HttpStatus.BAD_REQUEST,
+            "USER_002",
+            "이미지 파일만 업로드할 수 있습니다."
+    ),
+
+    INVALID_IMAGE_EXTENSION(
+            HttpStatus.BAD_REQUEST,
+            "USER_003",
+            "지원하지 않는 이미지 형식입니다."
+    ),
+
+    IMAGE_SIZE_EXCEEDED(
+            HttpStatus.BAD_REQUEST,
+            "USER_004",
+            "이미지는 5MB 이하만 업로드할 수 있습니다."
+    ),
+
+    USER_NOT_FOUND(
+            HttpStatus.NOT_FOUND,
+            "USER_005",
+            "사용자를 찾을 수 없습니다."
     ),
 
     // ==================== Record ====================

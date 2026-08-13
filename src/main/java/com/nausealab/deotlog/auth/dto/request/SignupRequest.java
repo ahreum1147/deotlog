@@ -22,13 +22,5 @@ public class SignupRequest {
     private String password;
 
     @NotBlank
-    private String nickname;
-
-    @NotNull
-    @Min(1)
-    @Max(100)
-    private Integer age;
-
-    @NotNull
-    private LocalDate dueDate;
+    private String confirmPassword;
 }
