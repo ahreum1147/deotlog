@@ -18,12 +18,8 @@ public class CompleteRecordRequest {
     private Long timeCategoryId;
     @NotNull
     private Long intensityId;
-    @NotEmpty
-    private List<Long> symptomIds;
     @NotNull
     private LocalDateTime recordDateTime;
-    private String food;
-    private String emotion;
     private String memo;
 
     // AiAnalysis 정보
@@ -33,6 +29,12 @@ public class CompleteRecordRequest {
     private String triggerFactor;
     @NotBlank
     private String reliefFactor;
+    @NotBlank
+    private String nauseaType;
+    @NotBlank
+    private String symptomSummary;
+    @NotBlank
+    private String situationAnalysis;
     @NotBlank
     private String foodAnalysis;
     @NotBlank

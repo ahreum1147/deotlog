@@ -13,8 +13,6 @@ import org.hibernate.annotations.CreationTimestamp;
 import org.hibernate.annotations.UpdateTimestamp;
 
 import java.time.LocalDateTime;
-import java.util.ArrayList;
-import java.util.List;
 
 @Entity
 @Table(name = "Record")
@@ -45,12 +43,6 @@ public class Record {
     @Lob
     private String memo;
 
-    @Column(length = 100)
-    private String food;
-
-    @Lob
-    private String emotion;
-
     @Enumerated(EnumType.STRING)
     @Column(nullable = false)
     private RecordStatus status;
@@ -63,13 +55,6 @@ public class Record {
     @Column(name = "updated_at")
     private LocalDateTime updatedAt;
 
-    @OneToMany(
-            mappedBy = "record",
-            cascade = CascadeType.ALL,
-            orphanRemoval = true
-    )
-    private List<RecordSymptom> recordSymptoms = new ArrayList<>();
-
     @OneToOne(mappedBy = "record", fetch = FetchType.LAZY)
     private AiAnalysis aiAnalysis;
 
@@ -80,8 +65,6 @@ public class Record {
             NauseaIntensity intensity,
             LocalDateTime recordDateTime,
             String memo,
-            String food,
-            String emotion,
             RecordStatus status
     ) {
         this.user = user;
@@ -89,32 +72,18 @@ public class Record {
         this.intensity = intensity;
         this.recordDateTime = recordDateTime;
         this.memo = memo;
-        this.food = food;
-        this.emotion = emotion;
         this.status = status != null ? status : RecordStatus.DRAFT;
-    }
-
-    public void addRecordSymptom(RecordSymptom recordSymptom) {
-        recordSymptoms.add(recordSymptom);
-    }
-
-    public void clearRecordSymptoms() {
-        this.recordSymptoms.clear();
     }
 
     public void update(
             TimeCategory timeCategory,
             NauseaIntensity intensity,
             LocalDateTime recordDateTime,
-            String food,
-            String emotion,
             String memo
     ) {
         this.timeCategory = timeCategory;
         this.intensity = intensity;
         this.recordDateTime = recordDateTime;
-        this.food = food;
-        this.emotion = emotion;
         this.memo = memo;
     }
 

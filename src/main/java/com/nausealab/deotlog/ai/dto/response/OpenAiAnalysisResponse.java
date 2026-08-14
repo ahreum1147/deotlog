@@ -13,6 +13,12 @@ public class OpenAiAnalysisResponse {
 
     private String reliefFactor;
 
+    private String nauseaType;
+
+    private String symptomSummary;
+
+    private String situationAnalysis;
+
     private String foodAnalysis;
 
     private String emotionAnalysis;

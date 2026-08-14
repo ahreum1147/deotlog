@@ -2,11 +2,9 @@ package com.nausealab.deotlog.record.service;
 
 
 import com.nausealab.deotlog.category.dto.response.IntensityResponse;
-import com.nausealab.deotlog.category.dto.response.SymptomResponse;
 import com.nausealab.deotlog.category.dto.response.TimeCategoryResponse;
 import com.nausealab.deotlog.category.entity.TimeCategory;
 import com.nausealab.deotlog.category.repository.NauseaIntensityRepository;
-import com.nausealab.deotlog.category.repository.SymptomRepository;
 import com.nausealab.deotlog.category.repository.TimeCategoryRepository;
 import com.nausealab.deotlog.global.exception.CustomException;
 import com.nausealab.deotlog.global.exception.ErrorCode;
@@ -15,13 +13,10 @@ import com.nausealab.deotlog.record.dto.request.RecordUpdateRequest;
 import com.nausealab.deotlog.record.dto.response.RecordCreateResponse;
 import com.nausealab.deotlog.record.dto.response.RecordResponse;
 import com.nausealab.deotlog.record.repository.RecordRepository;
-import com.nausealab.deotlog.record.repository.RecordSymptomRepository;
 import com.nausealab.deotlog.user.entity.User;
 import com.nausealab.deotlog.category.entity.NauseaIntensity;
-import com.nausealab.deotlog.category.entity.Symptom;
 import com.nausealab.deotlog.record.entity.Record;
 import com.nausealab.deotlog.record.entity.RecordStatus;
-import com.nausealab.deotlog.record.entity.RecordSymptom;
 import com.nausealab.deotlog.user.repository.UserRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
@@ -37,11 +32,9 @@ import java.util.List;
 public class RecordServiceImpl implements RecordService {
 
     private final RecordRepository recordRepository;
-    private final RecordSymptomRepository recordSymptomRepository;
     private final UserRepository userRepository;
     private final TimeCategoryRepository timeCategoryRepository;
     private final NauseaIntensityRepository nauseaIntensityRepository;
-    private final SymptomRepository symptomRepository;
 
     @Override
     @Transactional
@@ -69,28 +62,11 @@ public class RecordServiceImpl implements RecordService {
                 .timeCategory(timeCategory)
                 .intensity(intensity)
                 .recordDateTime(request.getRecordDateTime())
-                .food(request.getFood())
-                .emotion(request.getEmotion())
                 .memo(request.getMemo())
                 .status(RecordStatus.DRAFT)
                 .build();
 
         recordRepository.save(record);
-
-        for (Long symptomId : request.getSymptomIds()) {
-
-            Symptom symptom = symptomRepository.findById(symptomId)
-                    .orElseThrow(() ->
-                            new CustomException(ErrorCode.SYMPTOM_NOT_FOUND));
-
-            RecordSymptom recordSymptom = RecordSymptom.builder()
-                    .record(record)
-                    .symptom(symptom)
-                    .build();
-
-            record.addRecordSymptom(recordSymptom);
-            recordSymptomRepository.save(recordSymptom);
-        }
 
         return new RecordCreateResponse(record.getRecordId());
     }
@@ -149,15 +125,7 @@ public class RecordServiceImpl implements RecordService {
                         )
                 )
 
-                .symptoms(
-                        record.getRecordSymptoms()
-                                .stream()
-                                .map(this::toSymptomResponse)
-                                .toList()
-                )
 
-                .food(record.getFood())
-                .emotion(record.getEmotion())
                 .memo(record.getMemo())
 
                 .status(record.getStatus())
@@ -165,18 +133,6 @@ public class RecordServiceImpl implements RecordService {
                 .build();
     }
 
-    private SymptomResponse toSymptomResponse(
-            RecordSymptom recordSymptom
-    ) {
-
-        return new SymptomResponse(
-
-                recordSymptom.getSymptom().getSymptomId(),
-
-                recordSymptom.getSymptom().getName()
-
-        );
-    }
 
     @Override
     public RecordResponse getRecord(
@@ -237,27 +193,9 @@ public class RecordServiceImpl implements RecordService {
                 timeCategory,
                 intensity,
                 request.getRecordDateTime(),
-                request.getFood(),
-                request.getEmotion(),
                 request.getMemo()
         );
 
-        record.clearRecordSymptoms();
-
-        for (Long symptomId : request.getSymptomIds()) {
-
-            Symptom symptom = symptomRepository.findById(symptomId)
-                    .orElseThrow(() ->
-                            new CustomException(ErrorCode.SYMPTOM_NOT_FOUND));
-
-            RecordSymptom recordSymptom = RecordSymptom.builder()
-                    .record(record)
-                    .symptom(symptom)
-                    .build();
-
-            record.addRecordSymptom(recordSymptom);
-            recordSymptomRepository.save(recordSymptom);
-        }
     }
 
     @Override

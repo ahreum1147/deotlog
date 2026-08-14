@@ -17,12 +17,6 @@ public class VoiceStructuredResponse {
 
     private Integer intensity;
 
-    private List<String> symptoms;
-
-    private String food;
-
-    private String emotion;
-
     private String memo;
 
 }

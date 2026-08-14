@@ -12,13 +12,7 @@ public class RecordUpdateRequest {
 
     private Long intensityId;
 
-    private List<Long> symptomIds;
-
     private LocalDateTime recordDateTime;
-
-    private String food;
-
-    private String emotion;
 
     private String memo;
 

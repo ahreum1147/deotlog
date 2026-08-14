@@ -17,17 +17,8 @@ public class ReportResponse {
     // 전체 기록 수
     private int totalRecords;
 
-    // 전체 평균 입덧 강도
-    private double averageIntensity;
-
-    // 날짜별 입덧 강도 변화
-    private List<DailyIntensityResponse> dailyIntensity;
-
     // 시간대별 입덧 분석
     private List<TimeCategoryAnalysisResponse> timeCategoryAnalysis;
-
-    // 반복적으로 나타나는 주요 증상
-    private List<SymptomStatisticsResponse> symptomStatistics;
 
     // 반복적으로 나타나는 주요 유발 요인
     private List<TriggerFactorResponse> triggerFactors;

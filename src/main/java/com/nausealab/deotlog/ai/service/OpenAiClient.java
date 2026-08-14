@@ -65,6 +65,27 @@ public class OpenAiClient {
                                         "입덧 증상을 유발하거나 악화시킨 것으로 추정되는 요인"
                                 ),
 
+                                "reliefFactor", Map.of(
+                                        "type", "string",
+                                        "description",
+                                        "입덧 증상이 완화되거나 나아지는 데 도움이 된 것으로 기록에서 관찰되는 행동이나 요인"
+                                ),
+
+                                "nauseaType", Map.of(
+                                        "type", "string",
+                                        "description", "입덧 유형"
+                                ),
+
+                                "symptomSummary", Map.of(
+                                        "type", "string",
+                                        "description", "주요 증상 요약"
+                                ),
+
+                                "situationAnalysis", Map.of(
+                                        "type", "string",
+                                        "description", "상황 분석"
+                                ),
+
                                 "foodAnalysis", Map.of(
                                         "type", "string",
                                         "description",
@@ -75,21 +96,19 @@ public class OpenAiClient {
                                         "type", "string",
                                         "description",
                                         "기록된 감정과 입덧 증상의 관계에 대한 분석"
-                                ),
-
-                                "reliefFactor", Map.of(
-                                        "type", "string",
-                                        "description",
-                                        "입덧 증상이 완화되거나 나아지는 데 도움이 된 것으로 기록에서 관찰되는 행동이나 요인"
                                 )
+
                         ),
 
                         "required", new String[]{
                                 "aiSummary",
                                 "triggerFactor",
+                                "reliefFactor",
+                                "nauseaType",
+                                "symptomSummary",
+                                "situationAnalysis",
                                 "foodAnalysis",
-                                "emotionAnalysis",
-                                "reliefFactor"
+                                "emotionAnalysis"
                         },
 
                         "additionalProperties", false
@@ -347,24 +366,6 @@ public class OpenAiClient {
                                         "description", "입덧 강도(1~5)"
                                 ),
 
-                                "symptoms", Map.of(
-                                        "type", "array",
-                                        "items", Map.of(
-                                                "type", "string"
-                                        ),
-                                        "description", "입덧 증상 목록"
-                                ),
-
-                                "food", Map.of(
-                                        "type", "string",
-                                        "description", "먹은 음식"
-                                ),
-
-                                "emotion", Map.of(
-                                        "type", "string",
-                                        "description", "감정"
-                                ),
-
                                 "memo", Map.of(
                                         "type", "string",
                                         "description", "사용자가 말한 내용을 자연스럽게 정리한 메모"
@@ -375,9 +376,6 @@ public class OpenAiClient {
                         "required", new String[]{
                                 "timeCategory",
                                 "intensity",
-                                "symptoms",
-                                "food",
-                                "emotion",
                                 "memo"
                         },
 
@@ -398,22 +396,6 @@ public class OpenAiClient {
 
             - intensity는
               1~5 숫자로 반환
-
-            - symptoms는
-              아래 항목만 선택
-              메스꺼움
-              구토
-              어지러움
-              속쓰림
-              두통
-
-            - food는
-              먹은 음식만 작성
-              없으면 "기록 없음"
-
-            - emotion은
-              감정만 작성
-              없으면 "기록 없음"
 
             - memo는
               사용자가 말한 내용을

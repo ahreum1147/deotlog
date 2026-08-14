@@ -4,10 +4,8 @@ import com.nausealab.deotlog.ai.dto.response.VoiceStructuredResponse;
 import com.nausealab.deotlog.ai.service.OpenAiClient;
 import com.nausealab.deotlog.ai.service.WhisperClient;
 import com.nausealab.deotlog.category.entity.NauseaIntensity;
-import com.nausealab.deotlog.category.entity.Symptom;
 import com.nausealab.deotlog.category.entity.TimeCategory;
 import com.nausealab.deotlog.category.repository.NauseaIntensityRepository;
-import com.nausealab.deotlog.category.repository.SymptomRepository;
 import com.nausealab.deotlog.category.repository.TimeCategoryRepository;
 import com.nausealab.deotlog.global.exception.CustomException;
 import com.nausealab.deotlog.global.exception.ErrorCode;
@@ -16,8 +14,6 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.multipart.MultipartFile;
-
-import java.util.List;
 
 @Service
 @RequiredArgsConstructor
@@ -29,7 +25,6 @@ public class VoiceRecordServiceImpl implements VoiceRecordService {
 
     private final TimeCategoryRepository timeCategoryRepository;
     private final NauseaIntensityRepository nauseaIntensityRepository;
-    private final SymptomRepository symptomRepository;
 
     @Override
     public VoiceRecordResponse convertVoiceToRecord(MultipartFile audio) {
@@ -59,23 +54,11 @@ public class VoiceRecordServiceImpl implements VoiceRecordService {
                                         ErrorCode.INTENSITY_NOT_FOUND
                                 ));
 
-        // 5. 증상 조회
-        List<Symptom> symptoms =
-                symptomRepository.findByNameIn(
-                        structured.getSymptoms()
-                );
-
-        List<Long> symptomIds = symptoms.stream()
-                .map(Symptom::getSymptomId)
-                .toList();
 
         // 6. 응답 반환
         return VoiceRecordResponse.builder()
                 .timeCategoryId(timeCategory.getTimeCategoryId())
                 .intensityId(intensity.getIntensityId())
-                .symptomIds(symptomIds)
-                .food(structured.getFood())
-                .emotion(structured.getEmotion())
                 .memo(structured.getMemo())
                 .originalText(originalText)
                 .build();

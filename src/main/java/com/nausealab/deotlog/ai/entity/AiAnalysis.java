@@ -38,6 +38,18 @@ public class AiAnalysis {
     private String reliefFactor;
 
     @Lob
+    @Column(name = "nausea_type", columnDefinition = "TEXT")
+    private String nauseaType;
+
+    @Lob
+    @Column(name = "symptom_summary", columnDefinition = "TEXT")
+    private String symptomSummary;
+
+    @Lob
+    @Column(name = "situation_analysis", columnDefinition = "TEXT")
+    private String situationAnalysis;
+
+    @Lob
     @Column(name = "food_analysis", columnDefinition = "TEXT")
     private String foodAnalysis;
 
@@ -61,6 +73,9 @@ public class AiAnalysis {
             String aiSummary,
             String triggerFactor,
             String reliefFactor,
+            String nauseaType,
+            String symptomSummary,
+            String situationAnalysis,
             String foodAnalysis,
             String emotionAnalysis,
             String modelName,
@@ -70,6 +85,9 @@ public class AiAnalysis {
         this.aiSummary = aiSummary;
         this.triggerFactor = triggerFactor;
         this.reliefFactor = reliefFactor;
+        this.nauseaType = nauseaType;
+        this.symptomSummary = symptomSummary;
+        this.situationAnalysis = situationAnalysis;
         this.foodAnalysis = foodAnalysis;
         this.emotionAnalysis = emotionAnalysis;
         this.modelName = modelName;
@@ -80,12 +98,18 @@ public class AiAnalysis {
             String aiSummary,
             String triggerFactor,
             String reliefFactor,
+            String nauseaType,
+            String symptomSummary,
+            String situationAnalysis,
             String foodAnalysis,
             String emotionAnalysis
     ) {
         this.aiSummary = aiSummary;
         this.triggerFactor = triggerFactor;
         this.reliefFactor = reliefFactor;
+        this.nauseaType = nauseaType;
+        this.symptomSummary = symptomSummary;
+        this.situationAnalysis = situationAnalysis;
         this.foodAnalysis = foodAnalysis;
         this.emotionAnalysis = emotionAnalysis;
     }

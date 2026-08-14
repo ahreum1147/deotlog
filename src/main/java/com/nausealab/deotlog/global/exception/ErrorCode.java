@@ -70,6 +70,12 @@ public enum ErrorCode {
             "사용자를 찾을 수 없습니다."
     ),
 
+    USER_SETTING_NOT_FOUND(
+            HttpStatus.NOT_FOUND,
+            "USER_006",
+            "사용자 설정 정보를 찾을 수 없습니다."
+    ),
+
     // ==================== Record ====================
 
     RECORD_NOT_FOUND(
@@ -132,17 +138,12 @@ public enum ErrorCode {
             "입덧 강도를 찾을 수 없습니다."
     ),
 
-    SYMPTOM_NOT_FOUND(
-            HttpStatus.NOT_FOUND,
-            "CATEGORY_003",
-            "증상을 찾을 수 없습니다."
-    ),
-
     PREGNANCY_WEEK_NOT_FOUND(
             HttpStatus.NOT_FOUND,
-            "CATEGORY_004",
+            "CATEGORY_003",
             "임신 주차 정보를 찾을 수 없습니다."
     ),
+    
 
     // ==================== Voice ====================
 

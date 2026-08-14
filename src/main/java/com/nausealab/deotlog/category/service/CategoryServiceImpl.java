@@ -2,10 +2,8 @@ package com.nausealab.deotlog.category.service;
 
 import com.nausealab.deotlog.category.dto.response.CategoryResponse;
 import com.nausealab.deotlog.category.dto.response.IntensityResponse;
-import com.nausealab.deotlog.category.dto.response.SymptomResponse;
 import com.nausealab.deotlog.category.dto.response.TimeCategoryResponse;
 import com.nausealab.deotlog.category.repository.NauseaIntensityRepository;
-import com.nausealab.deotlog.category.repository.SymptomRepository;
 import com.nausealab.deotlog.category.repository.TimeCategoryRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
@@ -18,7 +16,6 @@ public class CategoryServiceImpl implements CategoryService {
 
     private final TimeCategoryRepository timeCategoryRepository;
     private final NauseaIntensityRepository nauseaIntensityRepository;
-    private final SymptomRepository symptomRepository;
 
     @Override
     public CategoryResponse getCategories() {
@@ -33,12 +30,8 @@ public class CategoryServiceImpl implements CategoryService {
                 nauseaIntensityRepository.findAll()
                         .stream()
                         .map(IntensityResponse::from)
-                        .toList(),
-
-                symptomRepository.findAll()
-                        .stream()
-                        .map(SymptomResponse::from)
                         .toList()
+
         );
     }
 }

@@ -11,6 +11,5 @@ public class CategoryResponse {
 
     private List<TimeCategoryResponse> timeCategories;
     private List<IntensityResponse> intensities;
-    private List<SymptomResponse> symptoms;
 
 }

@@ -17,12 +17,6 @@ public class VoiceRecordResponse {
 
     private Long intensityId;
 
-    private List<Long> symptomIds;
-
-    private String food;
-
-    private String emotion;
-
     private String memo;
 
     private String originalText;

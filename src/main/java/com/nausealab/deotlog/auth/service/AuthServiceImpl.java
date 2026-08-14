@@ -49,7 +49,8 @@ public class AuthServiceImpl implements AuthService {
 
         UserSetting userSetting = UserSetting.builder()
                 .user(user)
-                .notification(true)
+                .recordNotification(true)
+                .reportNotification(true)
                 .microphone(false)
                 .build();
 
