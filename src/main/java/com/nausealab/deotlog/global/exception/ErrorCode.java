@@ -76,6 +76,12 @@ public enum ErrorCode {
             "사용자 설정 정보를 찾을 수 없습니다."
     ),
 
+    INVALID_PREGNANCY_INFO(
+            HttpStatus.BAD_REQUEST,
+            "USER_007",
+            "현재 임신 주차와 출산 예정일이 일치하지 않습니다."
+    ),
+
     // ==================== Record ====================
 
     RECORD_NOT_FOUND(
@@ -157,6 +163,20 @@ public enum ErrorCode {
             HttpStatus.INTERNAL_SERVER_ERROR,
             "VOICE_002",
             "음성 인식에 실패했습니다."
+    ),
+
+    // ==================== Tracker ====================
+
+    DUE_DATE_NOT_FOUND(
+            HttpStatus.BAD_REQUEST,
+            "TRACKER_001",
+            "출산 예정일이 등록되지 않았습니다."
+    ),
+
+    PREGNANCY_WEEK_INFO_NOT_FOUND(
+            HttpStatus.NOT_FOUND,
+            "TRACKER_002",
+            "해당 주차 정보를 찾을 수 없습니다."
     ),
 
     // ==================== Common ====================

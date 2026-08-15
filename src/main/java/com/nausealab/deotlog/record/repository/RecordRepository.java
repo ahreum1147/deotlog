@@ -41,4 +41,23 @@ public interface RecordRepository extends JpaRepository<Record, Long> {
             @Param("endDateTime") LocalDateTime endDateTime
     );
 
+    @Query("""
+        SELECT r
+        FROM Record r
+        WHERE r.user = :user
+        AND r.recordDateTime >= :start
+        AND r.recordDateTime < :end
+        ORDER BY r.recordDateTime
+        """)
+    List<Record> findCalendarRecords(
+            @Param("user") User user,
+            @Param("start") LocalDateTime start,
+            @Param("end") LocalDateTime end
+    );
+
+    List<Record> findAllByStatusAndCreatedAtBefore(
+            RecordStatus status,
+            LocalDateTime createdAt
+    );
+
 }

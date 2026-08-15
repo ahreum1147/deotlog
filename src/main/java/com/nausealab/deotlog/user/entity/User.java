@@ -95,4 +95,8 @@ public class User {
         this.dueDate = dueDate;
         this.profileImage = profileImage;
     }
+
+    public void updatePregnancyWeek(Integer pregnancyWeek) {
+        this.pregnancyWeek = pregnancyWeek;
+    }
 }

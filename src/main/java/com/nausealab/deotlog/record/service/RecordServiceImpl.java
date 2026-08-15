@@ -1,6 +1,7 @@
 package com.nausealab.deotlog.record.service;
 
 
+import com.nausealab.deotlog.ai.repository.AiAnalysisRepository;
 import com.nausealab.deotlog.category.dto.response.IntensityResponse;
 import com.nausealab.deotlog.category.dto.response.TimeCategoryResponse;
 import com.nausealab.deotlog.category.entity.TimeCategory;
@@ -13,6 +14,7 @@ import com.nausealab.deotlog.record.dto.request.RecordUpdateRequest;
 import com.nausealab.deotlog.record.dto.response.RecordCreateResponse;
 import com.nausealab.deotlog.record.dto.response.RecordResponse;
 import com.nausealab.deotlog.record.repository.RecordRepository;
+import com.nausealab.deotlog.ai.entity.AiAnalysis;
 import com.nausealab.deotlog.user.entity.User;
 import com.nausealab.deotlog.category.entity.NauseaIntensity;
 import com.nausealab.deotlog.record.entity.Record;
@@ -35,6 +37,7 @@ public class RecordServiceImpl implements RecordService {
     private final UserRepository userRepository;
     private final TimeCategoryRepository timeCategoryRepository;
     private final NauseaIntensityRepository nauseaIntensityRepository;
+    private final AiAnalysisRepository aiAnalysisRepository;
 
     @Override
     @Transactional
@@ -196,6 +199,25 @@ public class RecordServiceImpl implements RecordService {
                 request.getMemo()
         );
 
+        AiAnalysis aiAnalysis =
+                aiAnalysisRepository.findByRecord(record)
+                        .orElseThrow(() ->
+                                new CustomException(
+                                        ErrorCode.AI_ANALYSIS_NOT_FOUND
+                                )
+                        );
+
+        aiAnalysis.update(
+                request.getAiSummary(),
+                request.getTriggerFactor(),
+                request.getReliefFactor(),
+                request.getNauseaType(),
+                request.getSymptomSummary(),
+                request.getSituationAnalysis(),
+                request.getFoodAnalysis(),
+                request.getEmotionAnalysis()
+        );
+
     }
 
     @Override
@@ -215,13 +237,6 @@ public class RecordServiceImpl implements RecordService {
                 )
                 .orElseThrow(() ->
                         new CustomException(ErrorCode.RECORD_NOT_FOUND));
-
-        // 이미 최종 저장된 기록은 삭제할 수 없음
-        if (record.getStatus() == RecordStatus.COMPLETED) {
-            throw new CustomException(
-                    ErrorCode.RECORD_ALREADY_COMPLETED
-            );
-        }
 
         recordRepository.delete(record);
     }

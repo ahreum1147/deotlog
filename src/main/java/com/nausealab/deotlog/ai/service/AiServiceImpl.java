@@ -1,6 +1,5 @@
 package com.nausealab.deotlog.ai.service;
 
-import com.nausealab.deotlog.ai.dto.request.CompleteRecordRequest;
 import com.nausealab.deotlog.ai.dto.response.AiAnalysisResponse;
 import com.nausealab.deotlog.ai.dto.response.OpenAiAnalysisResponse;
 import com.nausealab.deotlog.ai.entity.AiAnalysis;
@@ -10,7 +9,6 @@ import com.nausealab.deotlog.category.entity.TimeCategory;
 import com.nausealab.deotlog.category.repository.NauseaIntensityRepository;
 import com.nausealab.deotlog.category.repository.TimeCategoryRepository;
 import com.nausealab.deotlog.record.entity.Record;
-import com.nausealab.deotlog.record.entity.RecordStatus;
 import com.nausealab.deotlog.record.repository.RecordRepository;
 import com.nausealab.deotlog.user.entity.User;
 import com.nausealab.deotlog.user.repository.UserRepository;
@@ -241,84 +239,4 @@ public class AiServiceImpl implements AiService {
                 .build();
     }
 
-    @Override
-    @Transactional
-    public void completeRecord(
-            Long recordId,
-            CompleteRecordRequest request,
-            Long userId
-    ) {
-
-        User user = userRepository.findById(userId)
-                .orElseThrow(() ->
-                        new CustomException(ErrorCode.UNAUTHORIZED)
-                );
-
-        Record record = recordRepository
-                .findByRecordIdAndUser(recordId, user)
-                .orElseThrow(() ->
-                        new CustomException(ErrorCode.RECORD_NOT_FOUND)
-                );
-
-        // 이미 최종 저장된 기록인지 확인
-        if (record.getStatus() == RecordStatus.COMPLETED) {
-            throw new CustomException(
-                    ErrorCode.RECORD_ALREADY_COMPLETED
-            );
-        }
-
-        // 시간대 카테고리
-        TimeCategory timeCategory =
-                timeCategoryRepository
-                        .findById(request.getTimeCategoryId())
-                        .orElseThrow(() ->
-                                new CustomException(
-                                        ErrorCode.TIME_CATEGORY_NOT_FOUND
-                                )
-                        );
-
-        // 입덧 강도
-        NauseaIntensity intensity =
-                nauseaIntensityRepository
-                        .findById(request.getIntensityId())
-                        .orElseThrow(() ->
-                                new CustomException(
-                                        ErrorCode.INTENSITY_NOT_FOUND
-                                )
-                        );
-
-        // Record 수정
-        record.update(
-                timeCategory,
-                intensity,
-                request.getRecordDateTime(),
-                request.getMemo()
-        );
-
-
-        // AI 분석 결과 조회
-        AiAnalysis aiAnalysis =
-                aiAnalysisRepository
-                        .findByRecord(record)
-                        .orElseThrow(() ->
-                                new CustomException(
-                                        ErrorCode.AI_ANALYSIS_NOT_FOUND
-                                )
-                        );
-
-        // 사용자가 수정한 AI 분석 결과 반영
-        aiAnalysis.update(
-                request.getAiSummary(),
-                request.getTriggerFactor(),
-                request.getReliefFactor(),
-                request.getNauseaType(),
-                request.getSymptomSummary(),
-                request.getSituationAnalysis(),
-                request.getFoodAnalysis(),
-                request.getEmotionAnalysis()
-        );
-
-        // 최종 저장
-        record.complete();
-    }
 }

@@ -10,6 +10,7 @@ import com.nausealab.deotlog.user.entity.User;
 import com.nausealab.deotlog.user.entity.UserSetting;
 import com.nausealab.deotlog.user.repository.UserRepository;
 import com.nausealab.deotlog.user.repository.UserSettingRepository;
+import com.nausealab.deotlog.user.util.PregnancyWeekCalculator;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -21,6 +22,8 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.nio.file.StandardCopyOption;
+import java.time.LocalDate;
+import java.time.temporal.ChronoUnit;
 import java.util.Set;
 import java.util.UUID;
 
@@ -44,13 +47,25 @@ public class UserServiceImpl implements UserService {
 
     private final UserRepository userRepository;
     private final UserSettingRepository userSettingRepository;
+    private final PregnancyWeekCalculator pregnancyWeekCalculator;
 
     @Override
+    @Transactional
     public UserProfileResponse getProfile(Long userId) {
 
         User user = userRepository.findById(userId)
                 .orElseThrow(() ->
                         new CustomException(ErrorCode.USER_NOT_FOUND));
+
+        if (user.getDueDate() != null) {
+
+            int currentWeek =
+                    pregnancyWeekCalculator.calculate(user.getDueDate());
+
+            if (!currentWeekEquals(user, currentWeek)) {
+                user.updatePregnancyWeek(currentWeek);
+            }
+        }
 
         return UserProfileResponse.builder()
                 .nickname(user.getNickname())
@@ -58,6 +73,14 @@ public class UserServiceImpl implements UserService {
                 .pregnancyWeek(user.getPregnancyWeek())
                 .dueDate(user.getDueDate())
                 .build();
+    }
+
+    private boolean currentWeekEquals(
+            User user,
+            int currentWeek
+    ) {
+        return user.getPregnancyWeek() != null
+                && user.getPregnancyWeek().equals(currentWeek);
     }
 
     @Override
@@ -73,6 +96,15 @@ public class UserServiceImpl implements UserService {
                         new CustomException(ErrorCode.USER_NOT_FOUND));
 
         String imagePath = user.getProfileImage();
+
+        int calculatedWeek =
+                pregnancyWeekCalculator.calculate(request.getDueDate());
+
+        if (!request.getPregnancyWeek().equals(calculatedWeek)) {
+            throw new CustomException(
+                    ErrorCode.INVALID_PREGNANCY_INFO
+            );
+        }
 
         if (profileImage != null && !profileImage.isEmpty()) {
             imagePath = saveProfileImage(profileImage, imagePath);
@@ -211,4 +243,5 @@ public class UserServiceImpl implements UserService {
             );
         }
     }
+
 }

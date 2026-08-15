@@ -16,12 +16,8 @@ public class PregnancyWeekInfo {
     private Integer week;
 
     @Lob
-    @Column(name = "baby_info")
-    private String babyInfo;
-
-    @Lob
-    @Column(name = "mother_info")
-    private String motherInfo;
+    @Column(name = "caution")
+    private String caution;
 
     @Lob
     @Column(name = "food_info")
